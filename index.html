@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6b8e3a">
+    <meta name="description" content="A personal matcha and tea blend journal.">
+    <title>Sis's Tea House</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body data-active-panel="perfumes-panel">
+    <div class="mascot-rails" aria-hidden="true">
+      <div class="mascot-rail mascot-rail-matcha">
+        <svg class="mascot" viewBox="0 0 140 150"><use href="#matcha-character"></use></svg>
+      </div>
+      <div class="mascot-rail mascot-rail-boba">
+        <svg class="mascot" viewBox="0 0 140 150"><use href="#boba-character"></use></svg>
+      </div>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Sis's Tea House home">
+        <span class="brand-mark" aria-hidden="true">🍵</span>
+        <span>Sis's Tea House</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="button button-quiet" id="profile-button" type="button" aria-controls="profile-panel" aria-pressed="false">Profile</button>
+        <button class="button button-quiet" id="export-button" type="button">Export backup</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-top">
+          <div class="hero-text">
+            <p class="eyebrow">YOUR PERSONAL TEA COLLECTION</p>
+            <h1>Discover your next<br><span>favorite brew.</span></h1>
+            <p class="hero-copy">Keep your teas, flavor notes, and favorite tea blends all in one place.</p>
+          </div>
+          <div class="mascot-parade" aria-hidden="true">
+            <svg id="matcha-character" class="mascot mascot-matcha" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="70" cy="139" rx="43" ry="6" fill="#597c41" opacity=".16"/>
+              <path d="M80 42l16-32" fill="none" stroke="#6b9850" stroke-width="9" stroke-linecap="round"/>
+              <path d="M31 49h78l-8 65c-2 12-10 18-21 18H60c-11 0-19-6-21-18z" fill="#a8d87d" stroke="#46682f" stroke-width="4" stroke-linejoin="round"/>
+              <g fill="#e7f7d8" opacity=".6">
+                <rect x="43" y="98" width="17" height="17" rx="4" transform="rotate(-12 51 106)"/>
+                <rect x="76" y="101" width="17" height="17" rx="4" transform="rotate(12 84 109)"/>
+              </g>
+              <rect x="27" y="42" width="86" height="12" rx="6" fill="#eff9e4" stroke="#46682f" stroke-width="4"/>
+              <circle cx="57" cy="75" r="3.3" fill="#345124"/><circle cx="82" cy="75" r="3.3" fill="#345124"/>
+              <path d="M64 83q6 7 12 0" fill="none" stroke="#345124" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="49" cy="83" rx="5" ry="3" fill="#ec9e9a" opacity=".8"/><ellipse cx="90" cy="83" rx="5" ry="3" fill="#ec9e9a" opacity=".8"/>
+              <path d="M16 42l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#f3be70"/>
+            </svg>
+            <svg id="boba-character" class="mascot mascot-boba" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="70" cy="139" rx="42" ry="6" fill="#744a37" opacity=".16"/>
+              <path d="M80 42l16-32" fill="none" stroke="#bd766b" stroke-width="9" stroke-linecap="round"/>
+              <path d="M31 49h78l-8 65c-2 12-10 18-21 18H60c-11 0-19-6-21-18z" fill="#eab99b" stroke="#754638" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M36 100h68l-3 14c-2 12-10 18-21 18H60c-11 0-19-6-21-18z" fill="#d99476"/>
+              <rect x="27" y="42" width="86" height="12" rx="6" fill="#fff2df" stroke="#754638" stroke-width="4"/>
+              <circle cx="57" cy="75" r="3.3" fill="#57372e"/><circle cx="82" cy="75" r="3.3" fill="#57372e"/>
+              <path d="M64 83q6 7 12 0" fill="none" stroke="#57372e" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="49" cy="83" rx="5" ry="3" fill="#ef8f94" opacity=".8"/><ellipse cx="90" cy="83" rx="5" ry="3" fill="#ef8f94" opacity=".8"/>
+              <g fill="#674538"><circle cx="51" cy="111" r="5"/><circle cx="65" cy="117" r="5"/><circle cx="79" cy="111" r="5"/><circle cx="92" cy="117" r="5"/><circle cx="56" cy="124" r="4"/></g>
+              <path d="M115 29l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#e8aa73"/>
+            </svg>
+          </div>
+        </div>
+        <div class="summary" aria-label="Collection summary">
+          <div><strong id="perfume-count">0</strong><span>teas</span></div>
+          <div><strong id="combo-count">0</strong><span>blends</span></div>
+          <div><strong id="top-rating">—</strong><span>top rating</span></div>
+        </div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Journal sections" aria-orientation="horizontal">
+        <button class="tab is-active" id="perfumes-tab" role="tab" aria-selected="true" aria-controls="perfumes-panel" tabindex="0" data-panel="perfumes-panel" type="button">My Matcha's</button>
+        <button class="tab" id="combos-tab" role="tab" aria-selected="false" aria-controls="combos-panel" tabindex="-1" data-panel="combos-panel" type="button">My Boba's</button>
+        <button class="tab" id="wishlist-tab" role="tab" aria-selected="false" aria-controls="wishlist-panel" tabindex="-1" data-panel="wishlist-panel" type="button">Wishlist</button>
+        <button class="tab" id="recommendations-tab" role="tab" aria-selected="false" aria-controls="recommendations-panel" tabindex="-1" data-panel="recommendations-panel" type="button">Recommendations</button>
+      </nav>
+
+      <section class="panel is-visible" id="perfumes-panel" role="tabpanel" aria-labelledby="perfumes-tab" tabindex="0">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2 id="perfumes-heading">My Matcha's</h2>
+          </div>
+          <label class="sort-control">Sort
+            <select id="perfume-sort" aria-label="Sort teas">
+              <option value="rating">Highest rated</option>
+              <option value="name">Name A–Z</option>
+              <option value="recent">Recently added</option>
+            </select>
+          </label>
+        </div>
+
+        <form class="card form-card" id="perfume-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">🌿</div>
+            <div><h3 id="perfume-form-heading">Add a Matcha</h3><p>Save what you love about it.</p></div>
+          </div>
+          <input id="perfume-id" type="hidden">
+          <label>Drink Name
+            <input id="perfume-drink-name" name="drink-name" maxlength="80" placeholder="e.g. Strawberry Matcha Latte">
+          </label>
+          <div class="form-grid">
+            <label>The Tea
+              <input id="perfume-name" name="name" maxlength="80" placeholder="e.g. Ceremonial Grade" required>
+            </label>
+            <label class="brand-field">Cafe
+              <input id="perfume-brand" name="brand" maxlength="80" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="perfume-brand-suggestions" autocomplete="off" placeholder="e.g. Starbucks">
+              <span id="perfume-brand-suggestions" class="brand-suggestions" role="listbox" aria-label="Brand suggestions" hidden></span>
+            </label>
+          </div>
+          <label>Syrup Flavors
+            <input id="perfume-notes" name="notes" maxlength="240" placeholder="Vanilla, honey, caramel">
+            <span class="hint">Separate flavors with commas.</span>
+          </label>
+          <label>Add ons
+            <input id="perfume-addons" name="addons" maxlength="240" placeholder="Chocolate drizzle, cold foam, whipped cream">
+            <span class="hint">Add any toppings you like.</span>
+          </label>
+          <div class="rating-row">
+            <label for="perfume-rating">Your rating</label>
+            <input id="perfume-rating" name="rating" type="range" min="0" max="100" value="75">
+            <output id="perfume-rating-output" for="perfume-rating">75</output>
+            <span class="out-of">/ 100</span>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" id="perfume-submit" type="submit">Add Matcha</button>
+            <button class="button button-quiet is-hidden" id="perfume-cancel" type="button">Cancel edit</button>
+          </div>
+        </form>
+
+        <div class="list-heading">
+          <h3>Your collection</h3>
+          <span id="perfume-list-count" class="muted"></span>
+        </div>
+        <div id="perfume-list" class="card-list"></div>
+      </section>
+
+      <section class="panel" id="combos-panel" role="tabpanel" aria-labelledby="combos-tab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MIX YOUR FAVORITES</p>
+            <h2 id="combos-heading">My Boba's</h2>
+            <p class="section-copy">Combine boba teas and add your favorite toppings.</p>
+          </div>
+        </div>
+        <form class="card form-card" id="combo-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">🧋</div>
+            <div><h3 id="combo-form-heading">Create a Boba Drink</h3><p>Choose your tea and toppings.</p></div>
+          </div>
+          <input id="combo-id" type="hidden">
+          <label>Drink Name
+            <input id="combo-name" name="name" maxlength="80" placeholder="e.g. Classic Brown Sugar Boba" required>
+          </label>
+          <div class="form-grid">
+            <label>The Tea
+              <input id="combo-tea-name" name="tea-name" maxlength="80" placeholder="e.g. Black Tea" required>
+            </label>
+            <label class="brand-field">Cafe
+              <input id="combo-cafe" name="cafe" maxlength="80" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="combo-cafe-suggestions" autocomplete="off" placeholder="e.g. Kung Fu Tea">
+              <span id="combo-cafe-suggestions" class="brand-suggestions" role="listbox" aria-label="Cafe suggestions" hidden></span>
+            </label>
+          </div>
+          <label>Bubbles
+            <input id="combo-bubbles" name="bubbles" maxlength="240" placeholder="Tapioca, popping boba, grass jelly">
+            <span class="hint">Separate bubble types with commas.</span>
+          </label>
+          <label>Add ons
+            <input id="combo-addons" name="addons" maxlength="240" placeholder="Chocolate drizzle, cold foam, whipped cream, pudding">
+            <span class="hint">Separate add-ons with commas. Any toppings you like!</span>
+          </label>
+          <fieldset class="perfume-picker" style="display: none;">
+            <legend>Hidden field for compatibility</legend>
+            <div id="combo-perfume-options" class="checkbox-list"></div>
+          </fieldset>
+          <div class="rating-row">
+            <label for="combo-rating">Your rating</label>
+            <input id="combo-rating" name="rating" type="range" min="0" max="100" value="75">
+            <output id="combo-rating-output" for="combo-rating">75</output>
+            <span class="out-of">/ 100</span>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" id="combo-submit" type="submit">Save Boba Drink</button>
+            <button class="button button-quiet is-hidden" id="combo-cancel" type="button">Cancel edit</button>
+          </div>
+        </form>
+        <div class="list-heading">
+          <h3>Your Boba Drinks</h3>
+          <label class="sort-control">Sort
+            <select id="combo-sort" aria-label="Sort boba drinks">
+              <option value="rating">Highest rated</option>
+              <option value="name">Name A–Z</option>
+              <option value="recent">Recently added</option>
+            </select>
+          </label>
+        </div>
+        <div id="combo-list" class="card-list"></div>
+      </section>
+
+      <section class="panel" id="wishlist-panel" role="tabpanel" aria-labelledby="wishlist-tab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAVE FOR LATER</p>
+            <h2 id="wishlist-heading">Wishlist</h2>
+            <p class="section-copy">Keep track of matcha and boba drinks you want to try.</p>
+          </div>
+        </div>
+        <form class="card form-card" id="wishlist-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">♡</div>
+            <div><h3 id="wishlist-form-heading">Add to your wishlist</h3><p>Save a drink you're curious about.</p></div>
+          </div>
+          <input id="wishlist-id" type="hidden">
+          <label>Drink Name
+            <input id="wishlist-drink-name" name="drink-name" maxlength="80" placeholder="e.g. Strawberry Matcha Latte">
+          </label>
+          <div class="form-grid">
+            <label>The Tea
+              <input id="wishlist-name" name="name" maxlength="80" placeholder="e.g. Matcha or Black Tea" required>
+            </label>
+            <label class="brand-field">Cafe
+              <input id="wishlist-brand" name="brand" maxlength="80" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wishlist-brand-suggestions" autocomplete="off" placeholder="e.g. Starbucks">
+              <span id="wishlist-brand-suggestions" class="brand-suggestions" role="listbox" aria-label="Cafe suggestions" hidden></span>
+            </label>
+          </div>
+          <label>Syrup Flavors
+            <input id="wishlist-notes" name="notes" maxlength="240" placeholder="Vanilla, honey, caramel">
+            <span class="hint">Separate flavors with commas.</span>
+          </label>
+          <label>Bubbles
+            <input id="wishlist-bubbles" name="bubbles" maxlength="240" placeholder="Tapioca, popping boba, grass jelly">
+            <span class="hint">Separate bubble types with commas.</span>
+          </label>
+          <label>Add ons
+            <input id="wishlist-addons" name="addons" maxlength="240" placeholder="Chocolate drizzle, cold foam, whipped cream">
+            <span class="hint">Add any toppings you like.</span>
+          </label>
+          <label class="wishlist-rating-toggle">
+            <input id="wishlist-has-rating" type="checkbox">
+            Add a rating (optional)
+          </label>
+          <div class="rating-row" id="wishlist-rating-row" hidden>
+            <label for="wishlist-rating">Your rating</label>
+            <input id="wishlist-rating" name="rating" type="range" min="0" max="100" value="75">
+            <output id="wishlist-rating-output" for="wishlist-rating">75</output>
+            <span class="out-of">/ 100</span>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" id="wishlist-submit" type="submit">Add to wishlist</button>
+            <button class="button button-quiet is-hidden" id="wishlist-cancel" type="button">Cancel edit</button>
+          </div>
+        </form>
+        <div class="list-heading"><h3>Drinks to try</h3></div>
+        <div id="wishlist-list" class="card-list"></div>
+      </section>
+
+      <section class="panel" id="recommendations-panel" role="tabpanel" aria-labelledby="recommendations-tab" tabindex="0" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIND YOUR NEXT FAVORITE</p>
+            <h2 id="recommendations-heading">Recommendations</h2>
+            <p class="section-copy">Find cafes and boba shops near a city or ZIP code.</p>
+          </div>
+        </div>
+        <form class="card form-card" id="cafe-search-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">♡</div>
+            <div><h3>Find a tea spot</h3><p>See nearby cafes and boba shops on the maps below.</p></div>
+          </div>
+          <label for="cafe-location">City or ZIP code
+            <input id="cafe-location" name="location" maxlength="100" placeholder="e.g. Portland, OR or 97201" autocomplete="off" required>
+          </label>
+          <p class="hint profile-privacy">Enter a city or ZIP code, not a street address. Google receives your search when you press Find places and may request location according to its settings. This app does not save your search. Internet is required.</p>
+          <div class="form-actions"><button class="button button-primary" type="submit">Find places</button></div>
+        </form>
+        <p id="cafe-search-status" class="section-copy" role="status" aria-live="polite"></p>
+        <div id="cafe-search-results" class="card-list"></div>
+        <p class="hint">Map results can be incomplete or out of date, and cafes may not serve matcha or boba. Check menus before visiting.</p>
+      </section>
+
+      <section class="panel" id="profile-panel" aria-labelledby="profile-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ABOUT YOU</p>
+            <h2 id="profile-heading">Profile</h2>
+            <p class="section-copy">Make your tea journal your own.</p>
+          </div>
+        </div>
+        <form class="card form-card" id="profile-form">
+          <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">🫖</div>
+            <div><h3>Your profile</h3><p>All fields are optional.</p></div>
+          </div>
+          <label>Display name
+            <input id="profile-name" name="name" maxlength="80" autocomplete="nickname" placeholder="What should we call you?">
+          </label>
+          <label>Favorite flavor notes
+            <input id="profile-notes" name="notes" maxlength="240" placeholder="e.g. matcha, jasmine, bergamot">
+          </label>
+          <label>Short bio
+            <textarea id="profile-bio" name="bio" maxlength="500" rows="4" placeholder="A little about your tea preferences"></textarea>
+          </label>
+          <p class="hint profile-privacy">Your profile is stored in this browser on this device and included in exported backups. It does not create an account or sync between devices.</p>
+          <div class="form-actions"><button class="button button-primary" type="submit">Save profile</button></div>
+        </form>
+      </section>
+
+      <p class="privacy-note">Your journal is stored in this browser on this device. Use "Export backup" to save a copy.</p>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
